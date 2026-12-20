@@ -1,0 +1,87 @@
+/* Dreamy Pastel — responsive layouts (mobile-first refinements + desktop cinema) */
+
+/* ---------- Phones (portrait) ---------- */
+@media (max-width: 640px) {
+  .app-header { padding-left: 12px; padding-right: 12px; }
+  .header-spacer, .back-btn { width: 72px; }
+  .back-btn span { display: none; }
+  .back-btn { width: 44px; height: 44px; padding: 0; }
+  .header-spacer { width: 44px; }
+  .progress-indicator { gap: 8px; padding: 8px 12px; }
+  .progress-dots { gap: 4px; }
+  .progress-dot { width: 6px; height: 6px; }
+  .progress-dot.is-current { width: 16px; }
+
+  .scene-inner {
+    gap: 16px;
+    padding: 8px 18px 92px;
+    min-height: calc(100dvh - 68px);
+  }
+  .scene-title { font-size: clamp(1.85rem, 8.4vw, 2.6rem); }
+  .eyebrow { font-size: 0.68rem; letter-spacing: 0.18em; }
+  .primary-btn {
+    width: min(100%, 360px);
+    min-height: 58px;
+    font-size: 0.92rem;
+    padding: 15px 22px;
+  }
+  .button-row { flex-direction: column; align-items: center; width: 100%; }
+  .button-row .primary-btn { width: min(100%, 360px); }
+
+  .envelope-stage { margin-top: 96px; }
+  .envelope { width: min(94vw, 460px); }
+  .envelope-card { padding: 16px 18px; gap: 5px; }
+  .envelope-card-body { font-size: 0.86rem; }
+  .wax-seal { width: 52px; height: 52px; }
+
+  .gift-stage { padding-top: 58px; }
+  .gift-box { height: 272px; }
+
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .polaroid { padding: 9px 9px 7px; }
+  .polaroid-caption { font-size: 1.18rem; }
+  .lightbox { padding: 14px; }
+  .lightbox-prev { left: 8px; }
+  .lightbox-next { right: 8px; }
+  .lightbox-btn { width: 46px; height: 46px; }
+
+  .letter-paper { padding: 32px 22px; }
+  .audio-volume { width: 68px; }
+  .audio-fab { width: 50px; height: 50px; }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .progress-count { display: none; }
+  .scene-title { font-size: 1.72rem; }
+  .reveal-title { font-size: 2.7rem; }
+}
+
+/* ---------- Tablets ---------- */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .scene-inner { padding-left: 36px; padding-right: 36px; }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  .envelope { width: min(560px, 82vw); }
+}
+
+/* ---------- Desktop cinema ---------- */
+@media (min-width: 1025px) {
+  .scene-inner { gap: 26px; }
+  .gallery-grid { grid-template-columns: repeat(5, 1fr); }
+  .envelope { width: 580px; }
+  .gift-box { width: 300px; height: 330px; }
+  .primary-btn { padding: 17px 40px; font-size: 1.02rem; }
+  .float-heart { font-size: 1.6rem; }
+}
+
+/* Short landscape screens (phones sideways / small laptops) */
+@media (max-height: 560px) and (orientation: landscape) {
+  .scene-inner { min-height: auto; padding-top: 6px; padding-bottom: 84px; gap: 12px; }
+  .envelope-stage { margin-top: 58px; }
+  .envelope { width: min(440px, 70vw); }
+  .scene-title { font-size: clamp(1.6rem, 5vw, 2.4rem); }
+  .magic-flower-large { width: 250px; height: 300px; }
+  .magic-flower-medium { width: 220px; height: 268px; }
+  .gift-box { height: 250px; }
+}
