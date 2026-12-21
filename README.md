@@ -6,9 +6,10 @@ rain, grand reveal, birthday cake, memory gallery, heartfelt letter, magical
 bloom, grand celebration and a final surprise — with animations, confetti,
 fireworks, background music and sound effects.
 
-**No real name and no personal photos are included.** The template ships with
-AI-generated decorative artwork and generic messages, ready to customize for
-anyone by editing **one config file**.
+**No real name and no personal photos are included.** Every scene is a
+full-screen cinematic artwork page (slow Ken Burns drift + pastel scrim)
+with the interactive elements living on top of the art. It ships with
+generic messages, ready to customize for anyone by editing **one config file**.
 
 ![Mobile — Scene 01](docs/screenshots/mobile-01-invitation.jpg)
 
@@ -70,6 +71,12 @@ Edit any text under `messages: { … }` and `buttons: { … }` — opening line,
 gift text, cake wish, letter paragraphs, final message, and every button
 label are all wired to the UI.
 
+### Replace scene artwork
+Each scene's full-screen image is set under `backgrounds: { … }` in the
+config (`scene01` … `scene10`), pointing at `public/images/scene-*.webp`.
+Replace those files — or point to your own portrait images — to re-skin
+every page.
+
 ### Replace gallery photos
 1. Put your images in **`public/images/`** (JPG/PNG/WebP).
 2. Point the config at them:
@@ -103,7 +110,7 @@ The whole site re-skins itself via CSS variables.
 ```
 DreamyPastel/
 ├── public/
-│   ├── images/          # gallery artwork (replace with your photos)
+│   ├── images/          # 10 scene artworks + gallery images
 │   ├── music/           # background music
 │   ├── sounds/          # 8 sound effects
 │   └── fonts/           # self-hosted fonts (OFL)
