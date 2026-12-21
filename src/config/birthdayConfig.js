@@ -92,6 +92,24 @@ export const birthdayConfig = {
   },
 
   /**
+   * Full-screen artwork for each scene.
+   * Replace any file in public/images/ (or point to your own image)
+   * and that scene's page updates. Portrait images work best.
+   */
+  backgrounds: {
+    scene01: '/images/scene-01-invitation.webp',
+    scene02: '/images/scene-02-gift.webp',
+    scene03: '/images/scene-03-flowers.webp',
+    scene04: '/images/scene-04-reveal.webp',
+    scene05: '/images/scene-05-cake.webp',
+    scene06: '/images/scene-06-gallery.webp',
+    scene07: '/images/scene-07-letter.webp',
+    scene08: '/images/scene-08-flower.webp',
+    scene09: '/images/scene-09-celebration.webp',
+    scene10: '/images/scene-10-final.webp',
+  },
+
+  /**
    * Gallery — add, remove or replace entries freely.
    * Put image files in public/images/ and reference them as
    * "/images/your-file.jpg". Captions and alt text are editable.
