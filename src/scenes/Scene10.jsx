@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { RotateCcw, Sparkles } from 'lucide-react';
 import { birthdayConfig as cfg } from '../config/birthdayConfig.js';
+import { SceneBackground } from '../components/SceneBackground.jsx';
 import { useAudio } from '../components/AudioManager.jsx';
 import { CelebrationCanvas } from '../components/Fireworks.jsx';
 import { FloatingDecor, PetalRain } from '../components/Decorations.jsx';
@@ -13,6 +14,7 @@ export function Scene10({ onRestart }) {
 
   return (
     <div className="scene-inner scene-10">
+      <SceneBackground src={cfg.backgrounds.scene10} />
       <PetalRain count={16} seed={83} />
       <FloatingDecor seed={79} hearts density={1.1} />
       <CelebrationCanvas burst={1} mode="confetti" />

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { birthdayConfig as cfg } from '../config/birthdayConfig.js';
+import { SceneBackground } from '../components/SceneBackground.jsx';
 import { useAudio } from '../components/AudioManager.jsx';
 import { CelebrationCanvas } from '../components/Fireworks.jsx';
 import { FloatingDecor } from '../components/Decorations.jsx';
@@ -33,6 +34,7 @@ export function Scene04({ onNext }) {
 
   return (
     <div className="scene-inner scene-04">
+      <SceneBackground src={cfg.backgrounds.scene04} />
       <FloatingDecor seed={37} hearts density={1.15} />
       <CelebrationCanvas burst={burst} mode="both" />
       <Eyebrow>{cfg.messages.revealEyebrow}</Eyebrow>

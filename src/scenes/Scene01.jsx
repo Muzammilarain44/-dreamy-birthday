@@ -1,17 +1,18 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { Heart } from 'lucide-react';
 import { birthdayConfig as cfg } from '../config/birthdayConfig.js';
+import { SceneBackground } from '../components/SceneBackground.jsx';
 import { useAudio } from '../components/AudioManager.jsx';
-import { Envelope } from '../components/Envelope.jsx';
 import { FloatingDecor } from '../components/Decorations.jsx';
-import { Eyebrow, Hint, PrimaryButton, SceneTitle } from '../components/ui.jsx';
+import { Eyebrow, PrimaryButton, SceneTitle } from '../components/ui.jsx';
 
-/** SCENE 01 — Secret Invitation */
+/** SCENE 01 — Secret Invitation (image-first) */
 export function Scene01({ onNext }) {
   const [open, setOpen] = useState(false);
   const { playSound } = useAudio();
 
-  const openEnvelope = () => {
+  const openInvitation = () => {
     if (open) return;
     setOpen(true);
     playSound('envelope');
@@ -19,27 +20,37 @@ export function Scene01({ onNext }) {
   };
 
   return (
-    <div className="scene-inner scene-01">
+    <div className="scene-inner scene-01 scene-image-first">
+      <SceneBackground src={cfg.backgrounds.scene01} />
       <FloatingDecor seed={11} hearts />
-      <Eyebrow>{cfg.messages.openingEyebrow}</Eyebrow>
-      <SceneTitle>{cfg.messages.opening}</SceneTitle>
-      <Envelope
-        open={open}
-        onOpen={openEnvelope}
-        title={cfg.messages.invitationTitle}
-        body={cfg.messages.invitationBody}
-        name={cfg.name}
-      />
-      <AnimatePresence mode="wait">
-        {open ? (
-          <PrimaryButton key="continue" onClick={onNext}>{cfg.buttons.continue}</PrimaryButton>
-        ) : (
-          <motion.div key="open" exit={{ opacity: 0, y: -10 }}>
-            <PrimaryButton onClick={openEnvelope}>{cfg.buttons.openInvitation}</PrimaryButton>
-            <Hint>Tap the envelope — or the button</Hint>
+      <div className="scene-head">
+        <Eyebrow>{cfg.messages.openingEyebrow}</Eyebrow>
+        <SceneTitle>{cfg.messages.opening}</SceneTitle>
+      </div>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="invitation-overlay"
+            initial={{ opacity: 0, y: 70, scale: 0.92, rotateX: 24 }}
+            animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+            exit={{ opacity: 0, y: 30 }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <span className="envelope-card-eyebrow">For you</span>
+            <span className="envelope-card-title">{cfg.messages.invitationTitle}</span>
+            {cfg.name ? <span className="envelope-card-name">Dear {cfg.name},</span> : null}
+            <span className="envelope-card-body">{cfg.messages.invitationBody}</span>
+            <Heart className="envelope-card-heart" size={20} fill="currentColor" />
           </motion.div>
         )}
       </AnimatePresence>
+      <div className="scene-foot">
+        {open ? (
+          <PrimaryButton onClick={onNext}>{cfg.buttons.continue}</PrimaryButton>
+        ) : (
+          <PrimaryButton onClick={openInvitation}>{cfg.buttons.openInvitation}</PrimaryButton>
+        )}
+      </div>
     </div>
   );
 }

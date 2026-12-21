@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { birthdayConfig as cfg } from '../config/birthdayConfig.js';
+import { SceneBackground } from '../components/SceneBackground.jsx';
 import { useAudio } from '../components/AudioManager.jsx';
 import { CelebrationCanvas } from '../components/Fireworks.jsx';
 import { Balloons, FloatingDecor } from '../components/Decorations.jsx';
@@ -31,6 +32,7 @@ export function Scene09({ onNext }) {
 
   return (
     <div className="scene-inner scene-09">
+      <SceneBackground src={cfg.backgrounds.scene09} />
       <Balloons count={10} />
       <FloatingDecor seed={71} hearts density={0.7} />
       <CelebrationCanvas burst={burst} mode="both" continuous />
