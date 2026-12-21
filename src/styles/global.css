@@ -783,3 +783,4 @@ img { max-width: 100%; }
 }
 .scene-image-first { padding-bottom: 76px; }
 .scene-hint, .scene-subtitle { background: rgba(255, 255, 255, 0.78); }
+.scene-tappable { cursor: pointer; -webkit-tap-highlight-color: transparent; }
