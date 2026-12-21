@@ -1,102 +1,23 @@
-/* Dreamy Pastel — responsive layouts (mobile-first refinements + desktop cinema) */
-
-/* ---------- Phones (portrait) ---------- */
-@media (max-width: 640px) {
-  .app-header { padding-left: 12px; padding-right: 12px; }
-  .header-spacer, .back-btn { width: 72px; }
-  .back-btn span { display: none; }
-  .back-btn { width: 44px; height: 44px; padding: 0; }
-  .header-spacer { width: 44px; }
-  .progress-indicator { gap: 8px; padding: 8px 12px; }
-  .progress-dots { gap: 4px; }
-  .progress-dot { width: 6px; height: 6px; }
-  .progress-dot.is-current { width: 16px; }
-
-  .scene-inner {
-    gap: 16px;
-    padding: 8px 18px 92px;
-    min-height: calc(100dvh - 68px);
-  }
-  .scene-title { font-size: clamp(1.85rem, 8.4vw, 2.6rem); }
-  .eyebrow { font-size: 0.68rem; letter-spacing: 0.18em; }
-  .primary-btn {
-    width: min(100%, 360px);
-    min-height: 58px;
-    font-size: 0.92rem;
-    padding: 15px 22px;
-  }
-  .button-row { flex-direction: column; align-items: center; width: 100%; }
-  .button-row .primary-btn { width: min(100%, 360px); }
-
-  .envelope-stage { margin-top: 96px; }
-  .envelope { width: min(94vw, 460px); }
-  .envelope-card { padding: 16px 18px; gap: 5px; }
-  .envelope-card-body { font-size: 0.86rem; }
-  .wax-seal { width: 52px; height: 52px; }
-
-  .gift-stage { padding-top: 58px; }
-  .gift-box { height: 272px; }
-
-  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .polaroid { padding: 9px 9px 7px; }
-  .polaroid-caption { font-size: 1.18rem; }
-  .lightbox { padding: 14px; }
-  .lightbox-prev { left: 8px; }
-  .lightbox-next { right: 8px; }
-  .lightbox-btn { width: 46px; height: 46px; }
-
-  .letter-paper { padding: 32px 22px; }
-  .audio-volume { width: 68px; }
-  .audio-fab { width: 50px; height: 50px; }
+@media (max-width: 760px) {
+  .polaroid-field { height: 470px; }
+  .polaroid { width: 138px; padding: 7px 7px 5px; }
+  .polaroid img { height: 124px; }
+  .polaroid figcaption { font-size: 1rem; }
+  .p1 { left: 0; top: 4px; }
+  .p2 { left: 34%; top: 40px; }
+  .p3 { left: 66%; top: 0; }
+  .p4 { left: 4%; top: 168px; }
+  .p5 { left: 38%; top: 196px; }
+  .p6 { left: 68%; top: 160px; }
+  .p7 { left: 0; top: 322px; }
+  .p8 { left: 35%; top: 346px; }
+  .p9 { left: 67%; top: 316px; }
+  .letter-paper { margin-top: -72px; }
 }
 
-/* Very small phones */
-@media (max-width: 380px) {
-  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .progress-count { display: none; }
-  .scene-title { font-size: 1.72rem; }
-  .reveal-title { font-size: 2.7rem; }
+@media (max-width: 420px) {
+  .keypad { grid-template-columns: repeat(3, 66px); gap: 12px; }
+  .key { width: 66px; height: 66px; font-size: 1.3rem; }
+  .gift-img { width: min(290px, 76vw); }
+  .quote-card { padding: 28px 20px; }
 }
-
-/* ---------- Tablets ---------- */
-@media (min-width: 641px) and (max-width: 1024px) {
-  .scene-inner { padding-left: 36px; padding-right: 36px; }
-  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
-  .envelope { width: min(560px, 82vw); }
-}
-
-/* ---------- Desktop cinema ---------- */
-@media (min-width: 1025px) {
-  .scene-inner { gap: 26px; }
-  .gallery-grid { grid-template-columns: repeat(5, 1fr); }
-  .envelope { width: 580px; }
-  .gift-box { width: 300px; height: 330px; }
-  .primary-btn { padding: 17px 40px; font-size: 1.02rem; }
-  .float-heart { font-size: 1.6rem; }
-}
-
-/* Short landscape screens (phones sideways / small laptops) */
-@media (max-height: 560px) and (orientation: landscape) {
-  .scene-inner { min-height: auto; padding-top: 6px; padding-bottom: 84px; gap: 12px; }
-  .envelope-stage { margin-top: 58px; }
-  .envelope { width: min(440px, 70vw); }
-  .scene-title { font-size: clamp(1.6rem, 5vw, 2.4rem); }
-  .magic-flower-large { width: 250px; height: 300px; }
-  .magic-flower-medium { width: 220px; height: 268px; }
-  .gift-box { height: 250px; }
-}
-
-/* v1.1 image-first compact fit */
-@media (max-width: 640px) {
-  .scene-inner { padding-top: 78px; padding-bottom: 84px; gap: 12px; }
-  .scene-scrollable { padding-top: 78px; }
-  .envelope-stage { margin-top: 52px; }
-  .envelope { width: min(86vw, 420px); }
-  .gift-stage { padding-top: 40px; }
-  .gift-box { height: 248px; }
-  .cake-stage { transform: scale(0.84); margin: -18px 0; }
-  .magic-flower-large { width: min(280px, 76vw); height: min(336px, 90vw); }
-  .magic-flower-medium { width: min(248px, 70vw); height: min(304px, 84vw); }
-  .primary-btn { min-height: 54px; }
-}
-@media (max-width: 640px) { .scene-inner { min-height: 100dvh; } }
