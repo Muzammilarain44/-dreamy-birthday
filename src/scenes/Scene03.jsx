@@ -25,7 +25,7 @@ export function Scene03({ onNext }) {
   };
 
   return (
-    <div className="scene-inner scene-03 scene-image-first">
+    <div className="scene-inner scene-03 scene-image-first scene-tappable" onClick={bloom}>
       <SceneBackground src={cfg.backgrounds.scene03} />
       <RoseRain count={32} />
       <FloatingDecor seed={29} density={0.8} />

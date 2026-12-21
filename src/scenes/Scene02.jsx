@@ -26,7 +26,7 @@ export function Scene02({ onNext }) {
   };
 
   return (
-    <div className="scene-inner scene-02 scene-image-first">
+    <div className="scene-inner scene-02 scene-image-first scene-tappable" onClick={openGift}>
       <SceneBackground src={cfg.backgrounds.scene02} />
       <FloatingDecor seed={17} />
       <CelebrationCanvas burst={burst} mode="confetti" />

@@ -20,7 +20,7 @@ export function Scene01({ onNext }) {
   };
 
   return (
-    <div className="scene-inner scene-01 scene-image-first">
+    <div className="scene-inner scene-01 scene-image-first scene-tappable" onClick={openInvitation}>
       <SceneBackground src={cfg.backgrounds.scene01} />
       <FloatingDecor seed={11} hearts />
       <div className="scene-head">
