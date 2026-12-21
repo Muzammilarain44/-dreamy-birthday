@@ -85,3 +85,18 @@
   .magic-flower-medium { width: 220px; height: 268px; }
   .gift-box { height: 250px; }
 }
+
+/* v1.1 image-first compact fit */
+@media (max-width: 640px) {
+  .scene-inner { padding-top: 78px; padding-bottom: 84px; gap: 12px; }
+  .scene-scrollable { padding-top: 78px; }
+  .envelope-stage { margin-top: 52px; }
+  .envelope { width: min(86vw, 420px); }
+  .gift-stage { padding-top: 40px; }
+  .gift-box { height: 248px; }
+  .cake-stage { transform: scale(0.84); margin: -18px 0; }
+  .magic-flower-large { width: min(280px, 76vw); height: min(336px, 90vw); }
+  .magic-flower-medium { width: min(248px, 70vw); height: min(304px, 84vw); }
+  .primary-btn { min-height: 54px; }
+}
+@media (max-width: 640px) { .scene-inner { min-height: 100dvh; } }
