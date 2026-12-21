@@ -1,118 +1,238 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
-import { ChevronLeft } from 'lucide-react';
-import { birthdayConfig as cfg } from './config/birthdayConfig.js';
-import { AudioProvider, useAudio } from './components/AudioManager.jsx';
-import { ProgressIndicator } from './components/ProgressIndicator.jsx';
-import { SceneTransition } from './components/SceneTransition.jsx';
-import Scene01 from './scenes/Scene01.jsx';
-import Scene02 from './scenes/Scene02.jsx';
-import Scene03 from './scenes/Scene03.jsx';
-import Scene04 from './scenes/Scene04.jsx';
-import Scene05 from './scenes/Scene05.jsx';
-import Scene06 from './scenes/Scene06.jsx';
-import Scene07 from './scenes/Scene07.jsx';
-import Scene08 from './scenes/Scene08.jsx';
-import Scene09 from './scenes/Scene09.jsx';
-import Scene10 from './scenes/Scene10.jsx';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronDown, Heart, Music, VolumeX } from 'lucide-react';
+import { letterConfig as cfg } from './config/letterConfig.js';
+import { Passkey } from './components/Passkey.jsx';
+import { LetterGallery } from './components/LetterGallery.jsx';
 
-const TOTAL_SCENES = 10;
+/**
+ * Stages: gift -> roses -> intro -> loading -> passkey -> unlocking -> letter
+ */
+export default function App() {
+  const [stage, setStage] = useState('gift');
+  const [muted, setMuted] = useState(false);
+  const musicRef = useRef(null);
+  const timers = useRef([]);
 
-function Experience() {
-  const [scene, setScene] = useState(1);
-  const [runId, setRunId] = useState(0); // increments on replay → resets every scene
-  const lockRef = useRef(false);
-  const { startMusic } = useAudio();
-
-  const goTo = useCallback((next) => {
-    if (lockRef.current) return;
-    lockRef.current = true;
-    setScene(Math.min(TOTAL_SCENES, Math.max(1, next)));
-    window.scrollTo({ top: 0 });
-    setTimeout(() => { lockRef.current = false; }, 650);
+  const later = useCallback((fn, ms) => {
+    timers.current.push(setTimeout(fn, ms));
   }, []);
 
-  const next = useCallback(() => goTo(scene + 1), [goTo, scene]);
-  const back = useCallback(() => goTo(scene - 1), [goTo, scene]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  const restart = useCallback(() => {
-    if (lockRef.current) return;
-    lockRef.current = true;
-    setRunId((id) => id + 1);
-    setScene(1);
-    window.scrollTo({ top: 0 });
-    setTimeout(() => { lockRef.current = false; }, 650);
-  }, []);
-
-  // Music may only start after the first user interaction.
   useEffect(() => {
-    const unlock = () => startMusic();
-    window.addEventListener('pointerdown', unlock, { once: true });
-    window.addEventListener('keydown', unlock, { once: true });
-    return () => {
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('keydown', unlock);
-    };
-  }, [startMusic]);
+    window.scrollTo({ top: 0 });
+    const t = setTimeout(() => window.scrollTo({ top: 0 }), 80);
+    return () => clearTimeout(t);
+  }, [stage]);
 
-  const themeVars = useMemo(() => ({
-    '--baby-pink': cfg.colors.babyPink,
-    '--lavender': cfg.colors.lavender,
-    '--soft-cream': cfg.colors.softCream,
-    '--peach': cfg.colors.peach,
-    '--rose-pink': cfg.colors.rosePink,
-    '--light-purple': cfg.colors.lightPurple,
-    '--soft-plum': cfg.colors.softPlum,
-    '--white': cfg.colors.white,
-  }), []);
+  const playSound = useCallback((name) => {
+    try {
+      const audio = new Audio(cfg.audio[name]);
+      audio.volume = 0.6;
+      audio.play().catch(() => {});
+    } catch { /* audio must never block the experience */ }
+  }, []);
 
-  const scenes = {
-    1: <Scene01 onNext={next} />,
-    2: <Scene02 onNext={next} />,
-    3: <Scene03 onNext={next} />,
-    4: <Scene04 onNext={next} />,
-    5: <Scene05 onNext={next} />,
-    6: <Scene06 onNext={next} />,
-    7: <Scene07 onNext={next} />,
-    8: <Scene08 onNext={next} />,
-    9: <Scene09 onNext={next} />,
-    10: <Scene10 onRestart={restart} />,
+  const startMusic = useCallback(() => {
+    try {
+      if (!musicRef.current) {
+        musicRef.current = new Audio(cfg.audio.music);
+        musicRef.current.loop = true;
+        musicRef.current.volume = cfg.audio.volume;
+      }
+      musicRef.current.play().catch(() => {});
+    } catch { /* ignore */ }
+  }, []);
+
+  const toggleMute = () => {
+    const next = !muted;
+    setMuted(next);
+    if (musicRef.current) musicRef.current.muted = next;
   };
 
-  return (
-    <main className="app" data-theme={cfg.theme} style={themeVars}>
-      <div className="app-bg" aria-hidden="true">
-        <span className="bg-orb orb-a" />
-        <span className="bg-orb orb-b" />
-        <span className="bg-orb orb-c" />
-      </div>
+  const openGift = () => {
+    if (stage !== 'gift') return;
+    startMusic();
+    playSound('envelope');
+    setStage('roses');
+    later(() => setStage('intro'), 3400);
+  };
 
-      <header className="app-header">
-        {scene > 1 ? (
-          <button type="button" className="back-btn" onClick={back} aria-label={`${cfg.buttons.back} to previous scene`}>
-            <ChevronLeft size={18} />
-            <span>{cfg.buttons.back}</span>
-          </button>
-        ) : (
-          <span className="header-spacer" />
-        )}
-        <ProgressIndicator scene={scene} total={TOTAL_SCENES} />
-        <span className="header-spacer" />
-      </header>
+  const toPasskey = () => {
+    setStage('loading');
+    later(() => setStage('passkey'), 1700);
+  };
+
+  const unlocked = () => {
+    setStage('unlocking');
+    later(() => setStage('letter'), 1900);
+  };
+
+  const replay = () => setStage('gift');
+
+  return (
+    <main className="app">
+      <button
+        type="button"
+        className="music-btn"
+        onClick={toggleMute}
+        aria-label={muted ? 'Unmute music' : 'Mute music'}
+      >
+        {muted ? <VolumeX size={18} /> : <Music size={18} />}
+      </button>
 
       <AnimatePresence mode="wait">
-        <SceneTransition key={`${runId}-${scene}`} sceneKey={`${runId}-${scene}`}>
-          {scenes[scene]}
-        </SceneTransition>
+        {stage === 'gift' && (
+          <motion.section
+            key="gift"
+            className="stage gift-stage"
+            onClick={openGift}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <motion.img
+              className="gift-img blend"
+              src={cfg.images.gift}
+              alt="A pink gift box"
+              draggable="false"
+              initial={{ opacity: 0, scale: 0.9, y: 24 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ scale: 1.04, rotate: -1.5 }}
+              whileTap={{ scale: 0.95 }}
+            />
+            <motion.p
+              className="script-title small"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.35, duration: 0.8 }}
+            >
+              {cfg.giftText}
+            </motion.p>
+            <motion.p
+              className="hint pulse"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.8 }}
+            >
+              {cfg.giftHint}
+            </motion.p>
+          </motion.section>
+        )}
+
+        {stage === 'roses' && (
+          <motion.section key="roses" className="stage roses-stage" exit={{ opacity: 0 }}>
+            <motion.img
+              className="roses-img"
+              src={cfg.images.roses}
+              alt=""
+              draggable="false"
+              initial={{ y: '-104%' }}
+              animate={{ y: ['-104%', '0%', '0%', '0%'], x: ['0%', '0%', '0%', '104%'] }}
+              transition={{ duration: 3.3, times: [0, 0.42, 0.68, 1], ease: [0.65, 0, 0.35, 1] }}
+            />
+          </motion.section>
+        )}
+
+        {stage === 'intro' && (
+          <motion.section
+            key="intro"
+            className="intro-page"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, y: -24 }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="intro-hero">
+              <motion.h1
+                className="script-title"
+                initial={{ opacity: 0, y: 26 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {cfg.introTitle}
+              </motion.h1>
+              <motion.p
+                className="intro-sub"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4, duration: 0.8 }}
+              >
+                {cfg.introSubtitle}
+              </motion.p>
+              <motion.img
+                className="couple-img blend"
+                src={cfg.images.couple}
+                alt="A cute couple illustration"
+                draggable="false"
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.55, duration: 0.9 }}
+              />
+              <div className="scroll-dots" aria-hidden="true"><span /><span /><span /></div>
+              <ChevronDown className="scroll-chevron" size={22} aria-hidden="true" />
+            </div>
+            <motion.div
+              className="quote-card"
+              initial={{ opacity: 0, y: 34 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.85 }}
+            >
+              {cfg.quote.split('\n').map((line) => <p key={line}>{line}</p>)}
+              <Heart className="tiny-heart" size={14} fill="currentColor" aria-hidden="true" />
+            </motion.div>
+            <button type="button" className="soft-btn" onClick={toPasskey}>
+              {cfg.introButton}
+            </button>
+          </motion.section>
+        )}
+
+        {(stage === 'loading' || stage === 'unlocking') && (
+          <motion.section
+            key={stage}
+            className="stage loading-stage"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <motion.img
+              className="wreath-img blend"
+              src={cfg.images.wreath}
+              alt=""
+              draggable="false"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 9, repeat: Infinity, ease: 'linear' }}
+            />
+            <Heart className="loading-heart" size={26} fill="currentColor" aria-hidden="true" />
+            {stage === 'unlocking' && <p className="script-title small">{cfg.unlockedText}</p>}
+          </motion.section>
+        )}
+
+        {stage === 'passkey' && (
+          <motion.section
+            key="passkey"
+            className="stage"
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.45 }}
+          >
+            <Passkey onUnlock={unlocked} playSound={playSound} />
+          </motion.section>
+        )}
+
+        {stage === 'letter' && (
+          <motion.section
+            key="letter"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <LetterGallery onReplay={replay} />
+          </motion.section>
+        )}
       </AnimatePresence>
     </main>
-  );
-}
-
-export default function App() {
-  return (
-    <AudioProvider>
-      <Experience />
-    </AudioProvider>
   );
 }
